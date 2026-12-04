@@ -1,0 +1,46 @@
+/** Zajednički tekstovi interfejsa (header, footer, opšte). Vlasnik: orkestrator (Faza 1). */
+export const common = {
+  skipToContent: "Pređi na sadržaj",
+  nav: {
+    home: "Početna",
+    blog: "Tekstovi",
+    wordOfTheDay: "Reč dana",
+    about: "O meni",
+    contact: "Kontakt",
+    search: "Pretraga",
+    openMenu: "Otvori meni",
+    closeMenu: "Zatvori meni",
+    mainNavigation: "Glavna navigacija",
+  },
+  admin: {
+    label: "Administracija",
+    panel: "Admin panel",
+    editPost: "Izmeni tekst",
+  },
+  theme: {
+    toggle: "Promeni temu",
+    light: "Svetla tema",
+    dark: "Tamna tema",
+    system: "Sistemska tema",
+  },
+  footer: {
+    rss: "RSS",
+    privacy: "Politika privatnosti",
+    rights: "Sva prava zadržana.",
+    madeWith: "Pisano sa ljubavlju prema norveškom jeziku.",
+    newsletterTitle: "Pismo sa fjorda",
+    newsletterText: "Povremeno pismo sa novim tekstovima i rečima. Bez spama.",
+  },
+  common: {
+    readMore: "Pročitaj više",
+    minutesRead: (n: number) => `${n} min čitanja`,
+    loading: "Učitavanje…",
+    error: "Došlo je do greške.",
+    tryAgain: "Pokušaj ponovo",
+    backHome: "Nazad na početnu",
+    notFoundTitle: "Stranica nije pronađena",
+    notFoundText: "Ova staza vodi u maglu. Možda je tekst premešten ili adresa nije tačna.",
+    privacyPolicy: "Politika privatnosti",
+    comingSoon: "Uskoro",
+  },
+} as const;

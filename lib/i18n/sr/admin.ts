@@ -1,0 +1,46 @@
+/** Tekstovi admin panela (podagent 3). Admin sme da koristi i direktan srpski tekst u JSX-u. */
+export const adminText = {
+  brand: "Administracija",
+  nav: {
+    label: "Admin navigacija",
+    dashboard: "Pregled",
+    posts: "Tekstovi",
+    media: "Mediji",
+    comments: "Komentari",
+    categories: "Kategorije",
+    tags: "Tagovi",
+    words: "Reči dana",
+    subscribers: "Pretplatnici",
+    messages: "Poruke",
+    viewSite: "Pogledaj sajt",
+    logout: "Odjava",
+    openMenu: "Otvori meni",
+    menuTitle: "Meni",
+  },
+  status: {
+    DRAFT: "Nacrt",
+    PUBLISHED: "Objavljeno",
+    SCHEDULED: "Zakazano",
+    ARCHIVED: "Arhiva",
+  },
+  login: {
+    title: "Prijava",
+    description: "Prijava za administraciju bloga.",
+    email: "Email",
+    password: "Lozinka",
+    submit: "Prijavi se",
+    submitting: "Prijavljivanje…",
+    invalid: "Pogrešan email ili lozinka.",
+    rateLimited: "Previše pokušaja prijave. Pokušajte ponovo za 15 minuta.",
+    loggedOut: "Odjavljeni ste.",
+  },
+  save: {
+    saving: "Čuvanje…",
+    savedAt: (time: string) => `Sačuvano u ${time}`,
+    error: "Greška pri čuvanju",
+    unsaved: "Nesačuvane izmene",
+    leaveWarning: "Imate nesačuvane izmene. Da li sigurno želite da napustite stranu?",
+  },
+  storageMissing:
+    "Skladište za slike nije podešeno (UPLOADTHING_TOKEN). Postojeće slike se prikazuju, ali upload i brisanje fajlova ne rade.",
+} as const;
