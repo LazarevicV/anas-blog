@@ -12,5 +12,6 @@ export const CACHE_TAGS = {
   categories: "categories",
   tags: "tags",
   words: "words",
+  ordle: "ordle",
   comments: (postId: string) => `comments:${postId}`,
 } as const;
