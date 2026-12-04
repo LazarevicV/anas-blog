@@ -50,8 +50,8 @@ prisma/**  prisma.config.ts  next.config.ts  package.json  tsconfig.json  eslint
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | A1 Javni sajt      | `app/(public)/**` osim `app/(public)/newsletter/**`, `app/(public)/blog/[slug]/opengraph-image.tsx` i fajlova iz zajedničke liste. U to spadaju `/privatnost` i server akcija ili route handler za `viewCount` (`app/(public)/**` ili `app/api/views/**`). Takođe `lib/i18n/sr/public.ts`.                                                       |
 | A2 Editor          | `components/editor/**`, `lib/editor/**`, `app/(dev)/**`, `lib/i18n/sr/editor.ts`                                                                                                                                                                                                                                                                 |
-| A3 Admin i auth    | `app/admin/**` osim `app/admin/(panel)/{komentari,pretplatnici,poruke}/**`; `app/api/auth/**`, `app/api/uploadthing/**`, `app/api/cron/**`, `app/api/admin/**` osim `app/api/admin/subscribers/**`; `lib/auth/**`, `lib/admin/**`, `lib/storage.ts`, `components/admin/**`, `proxy.ts`, `scripts/create-admin.ts`, `lib/i18n/sr/admin.ts`        |
-| A4 Zajednica i SEO | `components/community/**`, `lib/community/**`, `lib/email/**`, `app/admin/(panel)/{komentari,pretplatnici,poruke}/**`, `app/api/admin/subscribers/**`, `app/(public)/newsletter/**`, `app/sitemap.ts`, `app/robots.ts`, `app/feed.xml/**`, `app/opengraph-image.tsx`, `app/(public)/blog/[slug]/opengraph-image.tsx`, `lib/i18n/sr/community.ts` |
+| A3 Admin i auth    | `app/admin/**` osim `app/admin/(panel)/{komentari,pretplatnici,poruke}/**`; `app/api/auth/**`, `app/api/uploadthing/**`, `app/api/cron/**`, `app/api/admin/**` osim `app/api/admin/subscribers/**`; `lib/auth/**`, `lib/admin/**`, `lib/storage.ts`, `components/admin/**`, `proxy.ts`, `vercel.json`, `scripts/create-admin.ts`, `lib/i18n/sr/admin.ts`        |
+| A4 Zajednica i SEO | `components/community/**`, `lib/community/**`, `lib/email/**`, `app/admin/(panel)/{komentari,pretplatnici,poruke}/**`, `app/api/admin/subscribers/**`, `app/(public)/newsletter/**`, `app/sitemap.ts`, `app/robots.ts`, `app/feed.xml/**`, `app/opengraph-image.tsx`, `app/(public)/blog/[slug]/opengraph-image.tsx`, `lib/og/**`, `lib/i18n/sr/community.ts` |
 
 Testovi (`*.test.ts`) idu u folder koji podagent poseduje.
 
@@ -126,13 +126,16 @@ Testovi (`*.test.ts`) idu u folder koji podagent poseduje.
 - Sve mora raditi tastaturom, sa vidljivim fokusom (globalni `:focus-visible`). Ikonice-dugmad imaju `aria-label`.
 - Kontrast mora zadovoljiti WCAG AA i u obe teme.
 
-## 13. Provera i izveštaj (podagenti)
+## 13. Rad, provera i izveštaj (podagenti)
 
-- Pre nego što završiš: `pnpm typecheck` i `pnpm lint` moraju proći **bez grešaka u tvojim fajlovima**. Za logiku koja nosi rizik napiši testove i pokreni ih sa `pnpm test`.
-- **Ne pokreći `pnpm build`.** Paralelni build-ovi dele `.next`, pa build pokreće orkestrator u Fazi 3. **Ne pravi git commit-e.**
-- Lokalna baza je `anas_blog` (seed je već pokrenut). **Ne pokreći migracije i ne resetuj bazu.**
+- Svaki podagent radi u **svom git worktree-u**. Prvi koraci: `cp /Users/vlazarevic/anas-blog/.env .env`, zatim `pnpm install` (postinstall pokreće `prisma generate`).
+- Pre završetka moraju proći `pnpm typecheck`, `pnpm lint`, `pnpm test` i **`pnpm build`**, bez grešaka. U svom worktree-u build smeš da pokrećeš.
+- Dev server pokreći samo na svom portu (A1: 3001, A2: 3002, A3: 3003, A4: 3004) i ugasi ga pre kraja.
+- Svi rade nad lokalnom bazom `anas_blog` (seed je već pokrenut). **Ne pokreći migracije, ne resetuj bazu i ne briši seed podatke.** Test podatke koje napraviš obeleži sa „[TEST]" i obriši ih na kraju.
+- Na kraju napravi **commit u svom worktree-u**, na engleskom, bez ikakve atribucije ili pominjanja AI-ja. Ne push-uj i ne merge-uj, to radi orkestrator.
 - Izveštaj na kraju sadrži:
-  1. listu napravljenih i izmenjenih fajlova;
-  2. šta ti treba u zajedničkim fajlovima (tačan predlog izmene);
-  3. otvorena pitanja i poznata ograničenja;
-  4. kako ručno proveriti rad.
+  1. ime grane i commit SHA;
+  2. listu napravljenih i izmenjenih fajlova;
+  3. šta ti treba u zajedničkim fajlovima (tačan predlog izmene);
+  4. otvorena pitanja i poznata ograničenja;
+  5. kako ručno proveriti rad.
