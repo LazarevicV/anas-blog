@@ -2,6 +2,7 @@ import { Search } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { t } from "@/lib/i18n";
+import { AdminShortcut } from "./admin-shortcut";
 import { Container } from "./container";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
@@ -17,6 +18,7 @@ export function SiteHeader() {
           <NavLinks className="flex items-center gap-1" />
         </nav>
         <div className="flex items-center gap-1">
+          <AdminShortcut />
           <Button asChild variant="ghost" size="icon" aria-label={t.common.nav.search}>
             <Link href="/blog#pretraga">
               <Search className="size-5" />

@@ -12,6 +12,11 @@ export const common = {
     closeMenu: "Zatvori meni",
     mainNavigation: "Glavna navigacija",
   },
+  admin: {
+    label: "Administracija",
+    panel: "Admin panel",
+    editPost: "Izmeni tekst",
+  },
   theme: {
     toggle: "Promeni temu",
     light: "Svetla tema",
