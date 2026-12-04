@@ -1,0 +1,108 @@
+/*
+ * Tipografija sadržaja teksta (.prose-nordic). Vlasnik: podagent 2 (Editor).
+ * Koristi isključivo tokene iz app/globals.css. Ovo je osnovna verzija iz Faze 1.
+ */
+.prose-nordic {
+  font-size: var(--text-body);
+  line-height: 1.75;
+  color: var(--foreground);
+  max-width: var(--container-prose);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.prose-nordic > * + * {
+  margin-top: 1.25em;
+}
+.prose-nordic :is(h1, h2, h3, h4) {
+  font-family: var(--font-heading);
+  color: var(--fjord);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 6rem;
+}
+.prose-nordic h1 {
+  font-size: 2.1em;
+  margin-top: 2em;
+}
+.prose-nordic h2 {
+  font-size: 1.6em;
+  margin-top: 2em;
+}
+.prose-nordic h3 {
+  font-size: 1.3em;
+  margin-top: 1.75em;
+}
+.prose-nordic h4 {
+  font-size: 1.1em;
+  margin-top: 1.5em;
+}
+.prose-nordic a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.prose-nordic a:hover {
+  text-decoration-thickness: 2px;
+}
+.prose-nordic :is(ul, ol) {
+  padding-left: 1.5em;
+}
+.prose-nordic ul {
+  list-style: disc;
+}
+.prose-nordic ol {
+  list-style: decimal;
+}
+.prose-nordic li + li {
+  margin-top: 0.4em;
+}
+.prose-nordic blockquote {
+  border-left: 3px solid var(--aurora-teal);
+  padding-left: 1.25em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--muted-foreground);
+}
+.prose-nordic hr {
+  border: 0;
+  height: 1px;
+  background: var(--border);
+  margin: 2.5em 0;
+}
+.prose-nordic code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--muted);
+  padding: 0.15em 0.35em;
+  border-radius: 0.3em;
+}
+.prose-nordic pre {
+  background: var(--muted);
+  padding: 1em 1.25em;
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+.prose-nordic pre code {
+  background: none;
+  padding: 0;
+}
+.prose-nordic img {
+  border-radius: var(--radius);
+  height: auto;
+  max-width: 100%;
+}
+.prose-nordic table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.prose-nordic :is(th, td) {
+  border: 1px solid var(--border);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+.prose-nordic th {
+  background: var(--muted);
+  font-weight: 600;
+}
