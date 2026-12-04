@@ -1,7 +1,42 @@
 /*
  * Tipografija sadržaja teksta (.prose-nordic). Vlasnik: podagent 2 (Editor).
- * Koristi isključivo tokene iz app/globals.css. Ovo je osnovna verzija iz Faze 1.
+ * Isti stilovi važe za javni prikaz (PostContent) i unutar editora (WYSIWYG).
+ * Koristi tokene iz app/globals.css; jedine hex vrednosti su paleta boja teksta/isticanja iz editora.
  */
+
+/* ---------- Paleta boja iz editora (vrednosti u dokumentu: var(--tc-*, #rezerva)) ---------- */
+:root {
+  --tc-fjord: #1f4468;
+  --tc-teal: #0e7480;
+  --tc-green: #1f7a55;
+  --tc-violet: #6a4ff0;
+  --tc-red: #b42318;
+  --tc-amber: #9a5b00;
+  --tc-slate: #556273;
+
+  --hl-yellow: #fcefa1;
+  --hl-mint: #c8f0dc;
+  --hl-sky: #d2e7f8;
+  --hl-lilac: #e4dcff;
+  --hl-rose: #fad6dc;
+}
+.dark {
+  --tc-fjord: #a9c3da;
+  --tc-teal: #5fd4de;
+  --tc-green: #5fd3a0;
+  --tc-violet: #b3a2ff;
+  --tc-red: #f2877c;
+  --tc-amber: #f0b45a;
+  --tc-slate: #9fb0c2;
+
+  --hl-yellow: #5a4a12;
+  --hl-mint: #14493a;
+  --hl-sky: #173d5c;
+  --hl-lilac: #3a2e69;
+  --hl-rose: #5b2533;
+}
+
+/* ---------- Osnova ---------- */
 .prose-nordic {
   font-size: var(--text-body);
   line-height: 1.75;
@@ -9,16 +44,28 @@
   max-width: var(--container-prose);
   overflow-wrap: break-word;
   hyphens: auto;
+  font-kerning: normal;
 }
 .prose-nordic > * + * {
   margin-top: 1.25em;
 }
+.prose-nordic::after {
+  /* zatvara plutajuće slike (align-left/right) */
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* ---------- Naslovi ---------- */
 .prose-nordic :is(h1, h2, h3, h4) {
   font-family: var(--font-heading);
   color: var(--fjord);
   line-height: 1.25;
   letter-spacing: -0.01em;
+  font-weight: 600;
+  text-wrap: balance;
   scroll-margin-top: 6rem;
+  hyphens: manual;
 }
 .prose-nordic h1 {
   font-size: 2.1em;
@@ -36,15 +83,62 @@
   font-size: 1.1em;
   margin-top: 1.5em;
 }
+.prose-nordic > :first-child {
+  margin-top: 0;
+}
+.prose-nordic :is(h1, h2, h3, h4) + * {
+  margin-top: 0.75em;
+}
+.prose-nordic :is(h2, h3, h4, hr, .table-wrapper, .tableWrapper, .video-embed, .glossary, pre, blockquote) {
+  clear: both;
+}
+
+/* ---------- Tekst i markovi ---------- */
+.prose-nordic p {
+  text-wrap: pretty;
+}
+.prose-nordic strong {
+  font-weight: 650;
+}
 .prose-nordic a {
   color: var(--link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  transition: text-decoration-thickness 150ms var(--ease-nordic);
 }
 .prose-nordic a:hover {
   text-decoration-thickness: 2px;
 }
+.prose-nordic :is(sup, sub) {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+}
+.prose-nordic sup {
+  vertical-align: baseline;
+  top: -0.5em;
+}
+.prose-nordic sub {
+  vertical-align: baseline;
+  bottom: -0.25em;
+}
+.prose-nordic mark {
+  background-color: var(--hl-yellow);
+  color: inherit;
+  padding: 0.05em 0.15em;
+  border-radius: 0.2em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.prose-nordic s {
+  text-decoration-thickness: 1px;
+}
+.prose-nordic u {
+  text-underline-offset: 3px;
+}
+
+/* ---------- Liste ---------- */
 .prose-nordic :is(ul, ol) {
   padding-left: 1.5em;
 }
@@ -54,55 +148,426 @@
 .prose-nordic ol {
   list-style: decimal;
 }
-.prose-nordic li + li {
+.prose-nordic ul ul {
+  list-style: circle;
+}
+.prose-nordic li + li,
+.prose-nordic li > :is(ul, ol) {
   margin-top: 0.4em;
 }
+.prose-nordic li::marker {
+  color: var(--muted-foreground);
+}
+.prose-nordic li > p + p {
+  margin-top: 0.5em;
+}
+
+/* Checklista */
+.prose-nordic ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0.15em;
+}
+.prose-nordic ul[data-type="taskList"] ul[data-type="taskList"] {
+  padding-left: 1.6em;
+}
+.prose-nordic ul[data-type="taskList"] > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65em;
+}
+.prose-nordic ul[data-type="taskList"] > li > label {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 1.75em;
+  user-select: none;
+}
+.prose-nordic ul[data-type="taskList"] > li > label > span:empty {
+  display: none;
+}
+.prose-nordic ul[data-type="taskList"] > li > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.prose-nordic ul[data-type="taskList"] > li input[type="checkbox"] {
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0;
+  accent-color: var(--fjord-soft);
+  cursor: pointer;
+}
+.prose-nordic ul[data-type="taskList"] > li input[type="checkbox"]:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.prose-nordic ul[data-type="taskList"] > li[data-checked="true"] > div {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+}
+
+/* ---------- Citat, linija, kod ---------- */
 .prose-nordic blockquote {
   border-left: 3px solid var(--aurora-teal);
   padding-left: 1.25em;
   font-family: var(--font-serif);
   font-style: italic;
+  font-size: 1.08em;
   color: var(--muted-foreground);
+}
+.prose-nordic blockquote > * + * {
+  margin-top: 0.75em;
 }
 .prose-nordic hr {
   border: 0;
-  height: 1px;
-  background: var(--border);
-  margin: 2.5em 0;
+  height: 2px;
+  width: 4rem;
+  margin: 2.75em auto;
+  border-radius: 9999px;
+  background-image: var(--aurora-gradient);
+  opacity: 0.85;
 }
 .prose-nordic code {
   font-family: var(--font-mono);
-  font-size: 0.88em;
+  font-size: 0.86em;
   background: var(--muted);
+  color: var(--fjord);
   padding: 0.15em 0.35em;
   border-radius: 0.3em;
+  hyphens: none;
 }
 .prose-nordic pre {
   background: var(--muted);
+  border: 1px solid var(--border);
   padding: 1em 1.25em;
   border-radius: var(--radius);
   overflow-x: auto;
+  font-size: 0.9em;
+  line-height: 1.6;
+  tab-size: 2;
 }
 .prose-nordic pre code {
   background: none;
   padding: 0;
+  font-size: inherit;
+  color: var(--foreground);
 }
-.prose-nordic img {
+
+/* ---------- Tabele ---------- */
+.prose-nordic :is(.table-wrapper, .tableWrapper) {
+  overflow-x: auto;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  height: auto;
-  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.prose-nordic .table-wrapper:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 .prose-nordic table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.95em;
+  line-height: 1.5;
+}
+.prose-nordic > table {
+  /* tabela bez omotača (u editoru) */
+  display: block;
+  overflow-x: auto;
 }
 .prose-nordic :is(th, td) {
   border: 1px solid var(--border);
-  padding: 0.5em 0.75em;
+  padding: 0.55em 0.8em;
   text-align: left;
+  vertical-align: top;
+  min-width: 6em;
+}
+.prose-nordic :is(.table-wrapper, .tableWrapper) tr:first-child > * {
+  border-top: 0;
+}
+.prose-nordic :is(.table-wrapper, .tableWrapper) tr > :first-child {
+  border-left: 0;
+}
+.prose-nordic :is(.table-wrapper, .tableWrapper) tr > :last-child {
+  border-right: 0;
+}
+.prose-nordic :is(.table-wrapper, .tableWrapper) tr:last-child > * {
+  border-bottom: 0;
 }
 .prose-nordic th {
   background: var(--muted);
   font-weight: 600;
+  color: var(--fjord);
+}
+.prose-nordic :is(th, td) > * + * {
+  margin-top: 0.5em;
+}
+
+/* ---------- Slike ---------- */
+.prose-nordic .image-figure {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.prose-nordic .image-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+.prose-nordic .image-figure.align-full {
+  width: 100%;
+}
+.prose-nordic .image-figure.align-full img {
+  width: 100%;
+}
+.prose-nordic .image-figure.align-left {
+  margin-left: 0;
+}
+.prose-nordic .image-figure.align-right {
+  margin-right: 0;
+}
+@media (min-width: 640px) {
+  .prose-nordic .image-figure.align-left {
+    float: left;
+    max-width: 50%;
+    margin: 0.35em 1.5em 0.75em 0;
+  }
+  .prose-nordic .image-figure.align-right {
+    float: right;
+    max-width: 50%;
+    margin: 0.35em 0 0.75em 1.5em;
+  }
+}
+.prose-nordic figcaption {
+  /* potpis ne širi figuru preko širine slike */
+  contain: inline-size;
+  margin-top: 0.6em;
+  font-size: 0.85em;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- YouTube ---------- */
+.prose-nordic .video-embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--muted);
+  box-shadow: var(--shadow-soft);
+}
+.prose-nordic .video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Rečnik ---------- */
+.prose-nordic .glossary {
+  position: relative;
+  margin-block: 2em;
+  padding: 1.1em 1.35em 1.2em 1.5em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--aurora-teal) 6%, var(--card));
+  overflow: hidden;
+}
+.prose-nordic .glossary::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background-image: linear-gradient(180deg, var(--aurora-green), var(--aurora-teal), var(--aurora-violet));
+}
+.prose-nordic .glossary-label {
+  margin: 0;
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.prose-nordic .glossary-body {
+  margin: 0.35em 0 0;
+}
+.prose-nordic .glossary-word {
+  font-family: var(--font-heading);
+  font-size: 1.55em;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--fjord);
+  letter-spacing: -0.01em;
+  hyphens: manual;
+}
+.prose-nordic .glossary-body dd {
+  margin: 0;
+}
+.prose-nordic .glossary-translation {
+  margin-top: 0.25em;
+  font-size: 1.05em;
+}
+.prose-nordic .glossary-translation::before {
+  content: "→ ";
+  color: var(--aurora-teal);
+}
+.prose-nordic .glossary-note {
+  margin-top: 0.5em;
+  padding-top: 0.5em;
+  border-top: 1px dashed var(--border);
+  font-size: 0.88em;
+  color: var(--muted-foreground);
+}
+
+/* =================================================================
+ * Samo u editoru (.tiptap-editor = ProseMirror element)
+ * ================================================================= */
+.tiptap-editor {
+  min-height: 22rem;
+  outline: none;
+  margin-inline: auto;
+  caret-color: var(--fjord);
+}
+.tiptap-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--muted-foreground);
+  opacity: 0.8;
+}
+.tiptap-editor .ProseMirror-gapcursor::after {
+  border-top-color: var(--foreground);
+}
+.tiptap-editor :is(.ProseMirror-selectednode, .is-selected) {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+.tiptap-editor hr.ProseMirror-selectednode {
+  outline-offset: 6px;
+}
+.tiptap-editor ul[data-type="taskList"] > li > label input {
+  cursor: pointer;
+}
+.tiptap-editor :is(th, td) {
+  position: relative;
+}
+.tiptap-editor .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--ring) 14%, transparent);
+  pointer-events: none;
+}
+.tiptap-editor > .react-renderer {
+  /* node view omotači (slika, rečnik, video) */
+  display: block;
+}
+
+/* Slika u editoru */
+.tiptap-editor .image-frame {
+  position: relative;
+  max-width: 100%;
+}
+.tiptap-editor .image-frame img {
+  width: 100%;
+}
+.tiptap-editor .image-figure:not(.align-full) .image-frame:not([style*="width"]) img {
+  width: auto;
+}
+.tiptap-editor .image-resize-handle {
+  position: absolute;
+  top: 50%;
+  right: -7px;
+  width: 14px;
+  height: 3.25rem;
+  max-height: 80%;
+  translate: 0 -50%;
+  border-radius: 9999px;
+  border: 2px solid var(--card);
+  background: var(--ring);
+  cursor: ew-resize;
+  touch-action: none;
+  box-shadow: var(--shadow-soft);
+}
+.tiptap-editor .align-right .image-resize-handle {
+  right: auto;
+  left: -7px;
+}
+.tiptap-editor .image-resize-handle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.tiptap-editor .image-uploading {
+  position: absolute;
+  inset: auto 0.75rem 0.75rem auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 9999px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  box-shadow: var(--shadow-soft);
+}
+.tiptap-editor .image-alt-warning {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 0.5em;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--warning);
+}
+.tiptap-editor .image-figure .not-prose {
+  max-width: 28rem;
+  margin-inline: auto;
+  line-height: 1.4;
+}
+
+/* Rečnik u editoru */
+.tiptap-editor .glossary {
+  cursor: default;
+}
+.tiptap-editor .glossary-actions {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  display: flex;
+  gap: 0.15rem;
+  opacity: 0;
+  transition: opacity 150ms var(--ease-nordic);
+}
+.tiptap-editor .glossary:is(:hover, :focus-within, .is-selected) .glossary-actions {
+  opacity: 1;
+}
+@media (hover: none) {
+  .tiptap-editor .glossary-actions {
+    opacity: 1;
+  }
+}
+
+/* YouTube u editoru: štit hvata klik da bi se blok izabrao */
+.tiptap-editor .video-embed-shield {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.tiptap-editor .video-embed-invalid {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--destructive);
+  font-size: 0.9em;
 }
