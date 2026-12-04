@@ -1,0 +1,6 @@
+.next
+node_modules
+lib/generated
+prisma/migrations
+pnpm-lock.yaml
+components/ui
