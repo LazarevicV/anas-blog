@@ -56,7 +56,7 @@ export function WordCard({
           <Heading
             id={labelId}
             lang="nb"
-            className={cn("leading-tight break-words text-fjord", hero ? "text-5xl sm:text-6xl" : "text-4xl sm:text-5xl")}
+            className={cn("leading-tight break-words hyphens-auto text-fjord", hero ? "text-4xl sm:text-6xl" : "text-4xl sm:text-5xl")}
           >
             {word.word}
           </Heading>
@@ -118,7 +118,7 @@ export function WordArchiveItem({ word }: { word: WordOfTheDayItem }) {
       ) : null}
       <div className="mt-2 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 lang="nb" className="text-2xl break-words text-fjord">
+          <h3 lang="nb" className="text-2xl break-words hyphens-auto text-fjord">
             {word.word}
           </h3>
           <p className="mt-0.5 font-mono text-xs text-muted-foreground">

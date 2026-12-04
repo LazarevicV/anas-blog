@@ -35,7 +35,7 @@ export function SubscriberRow(props: {
       <td className="px-4 py-3">
         <span
           className={cn(
-            "inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium",
+            "inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
             props.status === "ACTIVE" && "bg-success/15 text-success",
             props.status === "PENDING" && "bg-warning/15 text-warning",
             props.status === "UNSUBSCRIBED" && "bg-muted text-muted-foreground",

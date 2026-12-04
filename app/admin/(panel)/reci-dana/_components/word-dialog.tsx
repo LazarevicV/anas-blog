@@ -44,7 +44,7 @@ const GENDER_OPTIONS = [
 ];
 
 const selectClass =
-  "h-10 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30";
+  "h-10 w-full rounded-md border border-input bg-transparent px-3 text-base shadow-xs outline-none md:text-sm focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30";
 
 /** Dijalog za novu reč dana ili izmenu postojeće. */
 export function WordDialog({ initial, today }: { initial?: WordOfTheDayItem; today: string }) {
@@ -240,7 +240,7 @@ export function WordDialog({ initial, today }: { initial?: WordOfTheDayItem; tod
             </div>
           </div>
 
-          <DialogFooter className="gap-2 border-t px-6 py-4">
+          <DialogFooter className="mx-0 mb-0 gap-2 border-t px-6 py-4">
             <Button type="button" variant="outline" className="h-10" onClick={() => setOpen(false)} disabled={pending}>
               Otkaži
             </Button>

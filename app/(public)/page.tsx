@@ -32,7 +32,7 @@ export default async function HomePage() {
       {/* Hero */}
       <section aria-labelledby="hero-naslov" className="relative isolate overflow-hidden">
         <AuroraBackground />
-        <Container className="grid gap-12 pt-16 pb-20 sm:pt-24 sm:pb-28 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
+        <Container className="grid grid-cols-1 gap-12 pt-16 pb-20 sm:pt-24 sm:pb-28 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
           <div>
             <p lang="nb" className="text-sm font-semibold tracking-[0.16em] text-fjord-soft uppercase">
               {t.heroEyebrow}

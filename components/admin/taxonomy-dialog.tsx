@@ -148,7 +148,7 @@ export function TaxonomyDialog({
                 maxLength={100}
                 aria-describedby={describedBy}
                 aria-invalid={invalid}
-                className="h-10 font-mono text-sm"
+                className="h-10 font-mono text-base md:text-sm"
                 onChange={(e) => {
                   setSlugTouched(true);
                   setSlug(e.target.value.toLowerCase());

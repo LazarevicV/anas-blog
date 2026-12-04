@@ -107,6 +107,21 @@ export function PostForm({
 
   useUnsavedChangesWarning(autosavePending || metaDirty, adminText.save.leaveWarning);
 
+  // Naslov je textarea koja raste sa tekstom (field-sizing: content); ovo je rezerva za browsere bez te podrške.
+  const titleRef = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    const el = titleRef.current;
+    if (!el || CSS.supports("field-sizing", "content")) return;
+    const fit = () => {
+      el.style.height = "auto";
+      el.style.height = `${el.scrollHeight}px`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [values.title]);
+
   const enqueue = useCallback(<T,>(fn: () => Promise<T>): Promise<T> => {
     const p = queue.current.then(fn, fn);
     queue.current = p.catch(() => undefined);
@@ -376,23 +391,29 @@ export function PostForm({
         </div>
       ) : null}
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_20rem]">
         {/* Glavni deo */}
         <div className="min-w-0 space-y-6">
           <div className="space-y-2">
             <Label htmlFor={fid("title")}>Naslov</Label>
-            <input
+            <textarea
+              ref={titleRef}
               id={fid("title")}
+              rows={1}
               value={values.title}
               onChange={(e) => {
-                const title = e.target.value;
+                // Naslov je jedan red: prelom (npr. iz nalepljenog teksta) postaje razmak.
+                const title = e.target.value.replace(/\s*[\r\n]+\s*/g, " ");
                 update("title", title, autoSlug && !revisionMode ? { slug: slugify(title) } : undefined);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.nativeEvent.isComposing) e.preventDefault();
               }}
               placeholder="Naslov teksta"
               maxLength={200}
               aria-invalid={err("title") ? true : undefined}
               aria-describedby={describedBy("title")}
-              className="w-full rounded-lg border border-transparent bg-transparent px-0 py-1 font-heading text-3xl text-fjord outline-none placeholder:text-muted-foreground/60 focus-visible:border-b-ring sm:text-4xl"
+              className="field-sizing-content w-full resize-none overflow-hidden rounded-lg border border-transparent bg-transparent px-0 py-1 font-heading text-3xl leading-tight text-fjord outline-none placeholder:text-muted-foreground/60 focus-visible:border-b-ring sm:text-4xl"
             />
             {err("title") ? (
               <p id={fid("title-error")} className="text-sm text-destructive">
@@ -419,7 +440,7 @@ export function PostForm({
               )}
             </div>
             <div className="flex items-center rounded-lg border border-input focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 dark:bg-input/30">
-              <span className="pl-3 text-sm text-muted-foreground select-none">/blog/</span>
+              <span className="pl-3 text-base text-muted-foreground select-none md:text-sm">/blog/</span>
               <input
                 id={fid("slug")}
                 value={values.slug}
@@ -435,7 +456,7 @@ export function PostForm({
                 autoCapitalize="off"
                 aria-invalid={err("slug") ? true : undefined}
                 aria-describedby={describedBy("slug", fid("slug-hint"))}
-                className="h-10 min-w-0 flex-1 bg-transparent pr-3 text-sm outline-none"
+                className="h-10 min-w-0 flex-1 bg-transparent pr-3 text-base outline-none md:text-sm"
               />
             </div>
             {err("slug") ? (
