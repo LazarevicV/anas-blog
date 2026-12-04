@@ -67,7 +67,7 @@ export function MediaPickerDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[90dvh] flex-col gap-4 sm:max-w-3xl">
+      <DialogContent className="flex max-h-[90dvh] flex-col gap-4 sm:max-w-[min(48rem,calc(100%-4rem))]">
         <DialogHeader>
           <DialogTitle className="font-heading text-xl">{title}</DialogTitle>
           <DialogDescription>Izaberite sliku ili otpremite novu.</DialogDescription>
