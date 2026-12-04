@@ -3,6 +3,7 @@
 import {
   BookOpenText,
   FolderTree,
+  Grid3X3,
   Images,
   Inbox,
   LayoutDashboard,
@@ -26,6 +27,7 @@ const items: { href: string; label: string; icon: LucideIcon; exact?: boolean }[
   { href: "/admin/kategorije", label: adminText.nav.categories, icon: FolderTree },
   { href: "/admin/tagovi", label: adminText.nav.tags, icon: Tags },
   { href: "/admin/reci-dana", label: adminText.nav.words, icon: Languages },
+  { href: "/admin/ordle", label: adminText.nav.ordle, icon: Grid3X3 },
   { href: "/admin/pretplatnici", label: adminText.nav.subscribers, icon: Mail },
   { href: "/admin/poruke", label: adminText.nav.messages, icon: Inbox },
 ];
