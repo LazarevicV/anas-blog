@@ -407,7 +407,7 @@ export function PostForm({
                 update("title", title, autoSlug && !revisionMode ? { slug: slugify(title) } : undefined);
               }}
               onKeyDown={(e) => {
-                if (e.key === "Enter") e.preventDefault();
+                if (e.key === "Enter" && !e.nativeEvent.isComposing) e.preventDefault();
               }}
               placeholder="Naslov teksta"
               maxLength={200}
