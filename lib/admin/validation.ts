@@ -1,5 +1,6 @@
 /** Zod šeme za admin forme i akcije (podagent 3). Svaka server akcija validira ulaz ovde. */
 import { z } from "zod";
+import { isValidNorwegianWord, normalizeNorwegianWord, ORDLE_MAX_LENGTH, ORDLE_MIN_LENGTH } from "@/lib/ordle/game";
 import { idSchema, slugSchema } from "@/lib/validation/common";
 
 export const POST_STATUSES = ["DRAFT", "PUBLISHED", "SCHEDULED", "ARCHIVED"] as const;
@@ -142,6 +143,40 @@ export const wordSchema = z.object({
   translation: z.string().trim().min(1, "Prevod je obavezan.").max(200),
   exampleNo: z.string().trim().min(1, "Primer je obavezan.").max(500),
   exampleSr: z.string().trim().min(1, "Prevod primera je obavezan.").max(500),
+  note: optionalText(1000),
+  audioUrl: z
+    .union([z.literal(""), httpUrlSchema])
+    .nullable()
+    .optional()
+    .transform((v) => (v ? v : null)),
+  /** "YYYY-MM-DD" (beogradski dan) ili prazno = rotacija. */
+  featuredOn: z
+    .union([z.literal(""), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Neispravan datum.")])
+    .nullable()
+    .optional()
+    .transform((v) => (v ? v : null)),
+});
+
+export const ordlePuzzleSchema = z.object({
+  id: idSchema.optional(),
+  word: z
+    .string()
+    .transform(normalizeNorwegianWord)
+    .refine(
+      (v) => isValidNorwegianWord(v, ORDLE_MIN_LENGTH, ORDLE_MAX_LENGTH),
+      `Reč mora imati ${ORDLE_MIN_LENGTH}–${ORDLE_MAX_LENGTH} norveških slova (a–z, æ, ø, å), bez razmaka.`,
+    ),
+  pronunciation: optionalText(120),
+  partOfSpeech: optionalText(40),
+  gender: z
+    .union([z.enum(GENDERS), z.literal("")])
+    .optional()
+    .nullable()
+    .transform((v) => (v ? v : null)),
+  translation: z.string().trim().min(1, "Prevod je obavezan.").max(200),
+  hint: optionalText(240),
+  exampleNo: optionalText(500),
+  exampleSr: optionalText(500),
   note: optionalText(1000),
   audioUrl: z
     .union([z.literal(""), httpUrlSchema])

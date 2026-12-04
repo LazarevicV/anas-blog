@@ -5,6 +5,7 @@ export const common = {
     home: "Početna",
     blog: "Tekstovi",
     wordOfTheDay: "Reč dana",
+    ordle: "Ordle",
     about: "O meni",
     contact: "Kontakt",
     search: "Pretraga",

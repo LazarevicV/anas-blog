@@ -77,7 +77,11 @@ export function todayInBelgrade(now: Date = new Date()): string {
  */
 export function dateKeyToDbDate(key: string): Date {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) throw new Error(`Neispravan datum: ${key}`);
-  return new Date(`${key}T00:00:00.000Z`);
+  const d = new Date(`${key}T00:00:00.000Z`);
+  if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== key) {
+    throw new Error(`Neispravan datum: ${key}`);
+  }
+  return d;
 }
 
 /** `@db.Date` vrednost iz baze → "YYYY-MM-DD" (čita se u UTC, jer je tako i upisano). */

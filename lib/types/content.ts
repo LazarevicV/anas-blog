@@ -13,6 +13,57 @@ export interface WordOfTheDayItem {
   featuredOn: string | null;
 }
 
+/** Admin prikaz jedne Ordle zagonetke (sadrži i samu reč). */
+export interface OrdleAdminItem {
+  id: string;
+  word: string;
+  pronunciation: string | null;
+  partOfSpeech: string | null;
+  gender: string | null;
+  translation: string;
+  hint: string | null;
+  exampleNo: string | null;
+  exampleSr: string | null;
+  note: string | null;
+  audioUrl: string | null;
+  /** "YYYY-MM-DD" (beogradski dan) ili null ako je u rotaciji. */
+  featuredOn: string | null;
+}
+
+/** Javni metapodaci današnjeg Ordle-a (BEZ tajne reči!). */
+export interface PublicOrdlePuzzle {
+  id: string;
+  /** Beogradski kalendarski dan ("YYYY-MM-DD") za koji važi ova zagonetka. */
+  dateKey: string;
+  /** Redni broj današnjeg izdanja (za deljenje rezultata). */
+  editionNumber: number;
+  wordLength: number;
+  maxAttempts: number;
+  hasCustomHint: boolean;
+  hasGrammarHint: boolean;
+}
+
+/** Pomoć tokom igre (nikad ne sadrži samu norvešku reč). */
+export interface OrdleHintPayload {
+  hint: string | null;
+  partOfSpeech: string | null;
+  gender: string | null;
+  translation: string | null;
+}
+
+/** Otkrivanje reči po završetku igre (pobeda ili potrošeni pokušaji). */
+export interface OrdleReveal {
+  word: string;
+  pronunciation: string | null;
+  partOfSpeech: string | null;
+  gender: string | null;
+  translation: string;
+  exampleNo: string | null;
+  exampleSr: string | null;
+  note: string | null;
+  audioUrl: string | null;
+}
+
 export type CommentStatus = "PENDING" | "APPROVED" | "REJECTED" | "SPAM";
 
 /** Javno prikazan komentar (bez email-a i ipHash-a). */

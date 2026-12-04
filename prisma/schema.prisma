@@ -237,6 +237,33 @@ model WordOfTheDay {
   createdAt     DateTime  @default(now())
 }
 
+model OrdlePuzzle {
+  id            String    @id @default(cuid())
+  /// Norveška reč za pogađanje (4–8 slova, mala slova: a–z, æ, ø, å).
+  word          String
+  /// IPA ili fonetski zapis (opciono), npr. "[fjuːr]".
+  pronunciation String?
+  /// Vrsta reči (opciono), npr. "imenica", "pridev".
+  partOfSpeech  String?
+  /// Rod (opciono): en / ei / et
+  gender        String?
+  /// Prevod na srpski.
+  translation   String
+  /// Dodatni nagoveštaj za igrače (opciono).
+  hint          String?
+  /// Primer rečenice na norveškom (opciono).
+  exampleNo     String?
+  /// Prevod primera na srpski (opciono).
+  exampleSr     String?
+  /// Kratka napomena autorke (opciono).
+  note          String?
+  /// URL do audio izgovora (opciono).
+  audioUrl      String?
+  /// Zakazan dan (kalendarski datum u Europe/Belgrade); null = u rotaciji.
+  featuredOn    DateTime? @unique @db.Date
+  createdAt     DateTime  @default(now())
+}
+
 /// Jednostavan rate limit u bazi. Ključ: "<scope>:<ipHash>[:<extra>]".
 model RateLimit {
   key     String   @id

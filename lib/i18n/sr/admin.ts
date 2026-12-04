@@ -10,6 +10,7 @@ export const adminText = {
     categories: "Kategorije",
     tags: "Tagovi",
     words: "Reči dana",
+    ordle: "Ordle",
     subscribers: "Pretplatnici",
     messages: "Poruke",
     viewSite: "Pogledaj sajt",

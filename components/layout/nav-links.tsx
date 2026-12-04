@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 const labels = {
   "nav.blog": t.common.nav.blog,
   "nav.wordOfTheDay": t.common.nav.wordOfTheDay,
+  "nav.ordle": t.common.nav.ordle,
   "nav.about": t.common.nav.about,
   "nav.contact": t.common.nav.contact,
 } as const;

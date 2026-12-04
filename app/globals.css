@@ -249,6 +249,79 @@
   }
 }
 
+/* ---------- Norveški Ordle animacije ---------- */
+@keyframes ordle-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  55% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ordle-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes ordle-reveal {
+  0% {
+    transform: scaleY(0.15);
+    opacity: 0.65;
+  }
+  65% {
+    transform: scaleY(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ordle-win {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-ordle-pop {
+  animation: ordle-pop 140ms var(--ease-nordic);
+}
+
+.animate-ordle-shake {
+  animation: ordle-shake 320ms var(--ease-nordic);
+}
+
+.animate-ordle-reveal {
+  animation: ordle-reveal 280ms var(--ease-nordic) both;
+}
+
+.animate-ordle-win {
+  animation: ordle-win 380ms var(--ease-nordic) both;
+}
+
 /* Poštuj prefers-reduced-motion i za CSS animacije */
 @media (prefers-reduced-motion: reduce) {
   *,
