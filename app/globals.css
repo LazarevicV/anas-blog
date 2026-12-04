@@ -1,0 +1,262 @@
+/*
+ * Dizajn sistem bloga: nordijski minimalizam.
+ * ZAJEDNIČKI FAJL (Faza 1): podagenti ga ne menjaju. Ako im treba novi token, navode ga u izveštaju.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/* Tipografija sadržaja tekstova (vlasnik: podagent Editor). */
+@import "../components/editor/content.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* shadcn semantičke boje */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Nordijska paleta (koristi ove umesto proizvoljnih hex vrednosti) */
+  --color-fjord: var(--fjord);
+  --color-fjord-soft: var(--fjord-soft);
+  --color-snow: var(--snow);
+  --color-mist: var(--mist);
+  --color-link: var(--link);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-aurora-green: var(--aurora-green);
+  --color-aurora-teal: var(--aurora-teal);
+  --color-aurora-violet: var(--aurora-violet);
+
+  /* Fontovi (next/font postavlja --font-inter i --font-fraunces na <html>) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-heading: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radijusi */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Tipografska skala i širina reda */
+  --text-body: 1.125rem; /* 18px telo teksta */
+  --text-body--line-height: 1.75;
+  --container-prose: 68ch; /* max-w-prose → ~65–75 karaktera */
+  --container-page: 72rem; /* max-w-page → širina sajta */
+
+  /* Senke: meke, hladne */
+  --shadow-soft: 0 1px 2px rgb(15 42 68 / 0.04), 0 8px 24px -12px rgb(15 42 68 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(15 42 68 / 0.06), 0 16px 40px -16px rgb(15 42 68 / 0.22);
+
+  /* Easing za CSS prelaze (usklađeno sa lib/motion) */
+  --ease-nordic: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+  @keyframes aurora {
+    0% {
+      transform: translate3d(-4%, 0, 0) scale(1);
+      opacity: 0.75;
+    }
+    50% {
+      transform: translate3d(3%, -3%, 0) scale(1.06);
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(-2%, 2%, 0) scale(1.02);
+      opacity: 0.85;
+    }
+  }
+}
+
+/* ---------- Svetla tema ---------- */
+:root {
+  --radius: 0.75rem;
+
+  --fjord: #0f2a44;
+  --fjord-soft: #1f4468;
+  --snow: #faf8f4;
+  --mist: #e7e9ec;
+  --link: #1d5a8c;
+  --success: #1f7a55;
+  --warning: #9a5b00;
+  --aurora-green: #3ddc97;
+  --aurora-teal: #2bb3c0;
+  --aurora-violet: #7c5cff;
+  --aurora-gradient: linear-gradient(100deg, var(--aurora-green) 0%, var(--aurora-teal) 45%, var(--aurora-violet) 100%);
+
+  --background: #faf8f4;
+  --foreground: #172636;
+  --card: #ffffff;
+  --card-foreground: #172636;
+  --popover: #ffffff;
+  --popover-foreground: #172636;
+  --primary: #0f2a44;
+  --primary-foreground: #faf8f4;
+  --secondary: #eef0f2;
+  --secondary-foreground: #0f2a44;
+  --muted: #eef0f2;
+  --muted-foreground: #556273;
+  --accent: #e9f4f0;
+  --accent-foreground: #0f2a44;
+  --destructive: #b42318;
+  --border: #e2e5e9;
+  --input: #d5dae0;
+  --ring: #6a4ff0;
+
+  --chart-1: #0f2a44;
+  --chart-2: #2bb3c0;
+  --chart-3: #7c5cff;
+  --chart-4: #3ddc97;
+  --chart-5: #94a3b8;
+
+  --sidebar: #f4f2ee;
+  --sidebar-foreground: #172636;
+  --sidebar-primary: #0f2a44;
+  --sidebar-primary-foreground: #faf8f4;
+  --sidebar-accent: #e9ecef;
+  --sidebar-accent-foreground: #0f2a44;
+  --sidebar-border: #e2e5e9;
+  --sidebar-ring: #6a4ff0;
+}
+
+/* ---------- Tamna tema (polarna noć) ---------- */
+.dark {
+  --fjord: #dce8f3;
+  --fjord-soft: #a9c3da;
+  --snow: #0b1622;
+  --mist: #1a2b3d;
+  --link: #8cc8f2;
+  --success: #5fd3a0;
+  --warning: #f0b45a;
+  --aurora-green: #4fe3a5;
+  --aurora-teal: #3cc6d2;
+  --aurora-violet: #9a83ff;
+
+  --background: #0b1622;
+  --foreground: #e6edf3;
+  --card: #102031;
+  --card-foreground: #e6edf3;
+  --popover: #112334;
+  --popover-foreground: #e6edf3;
+  --primary: #dce8f3;
+  --primary-foreground: #0b1622;
+  --secondary: #16283b;
+  --secondary-foreground: #e6edf3;
+  --muted: #16283b;
+  --muted-foreground: #9fb0c2;
+  --accent: #15302f;
+  --accent-foreground: #e6edf3;
+  --destructive: #f2776b;
+  --border: rgb(255 255 255 / 0.09);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: #9a83ff;
+
+  --chart-1: #dce8f3;
+  --chart-2: #3cc6d2;
+  --chart-3: #9a83ff;
+  --chart-4: #4fe3a5;
+  --chart-5: #64748b;
+
+  --sidebar: #0e1b29;
+  --sidebar-foreground: #e6edf3;
+  --sidebar-primary: #dce8f3;
+  --sidebar-primary-foreground: #0b1622;
+  --sidebar-accent: #16283b;
+  --sidebar-accent-foreground: #e6edf3;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-ring: #9a83ff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern", "liga", "calt";
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight text-balance;
+    font-optical-sizing: auto;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--aurora-teal) 30%, transparent);
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@layer utilities {
+  /* Tekst ili pozadina u boji aurore */
+  .text-aurora {
+    background-image: var(--aurora-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .bg-aurora {
+    background-image: var(--aurora-gradient);
+  }
+  /* Tanka aurora linija (npr. ispod naslova sekcije) */
+  .aurora-rule {
+    height: 2px;
+    width: 3rem;
+    border-radius: 9999px;
+    background-image: var(--aurora-gradient);
+  }
+}
+
+/* Poštuj prefers-reduced-motion i za CSS animacije */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
