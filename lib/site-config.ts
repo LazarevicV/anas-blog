@@ -45,6 +45,7 @@ export const siteConfig = {
   nav: [
     { href: "/blog", key: "nav.blog" },
     { href: "/rec-dana", key: "nav.wordOfTheDay" },
+    { href: "/ordle", key: "nav.ordle" },
     { href: "/o-meni", key: "nav.about" },
     { href: "/kontakt", key: "nav.contact" },
   ] as const,

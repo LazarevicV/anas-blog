@@ -1,7 +1,10 @@
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { Container } from "@/components/layout";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getWordOfToday, listPastWords } from "@/lib/data";
 import { t as common } from "@/lib/i18n";
@@ -36,6 +39,24 @@ export default async function WordOfTheDayPage({ searchParams }: PageProps<"/rec
             <EmptyState title={t.none} />
           )}
         </section>
+
+        <Reveal className="mx-auto max-w-3xl">
+          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-card/80 p-5 shadow-soft sm:flex-row sm:items-center sm:p-6">
+            <div>
+              <p lang="nb" className="text-xs font-semibold tracking-[0.14em] text-fjord-soft uppercase">
+                {t.ordleCtaEyebrow}
+              </p>
+              <h2 className="mt-1 font-heading text-xl text-fjord">{t.ordleCtaTitle}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{t.ordleCtaText}</p>
+            </div>
+            <Button asChild className="h-11 shrink-0 px-5">
+              <Link href="/ordle">
+                {t.ordleCtaButton}
+                <ArrowRight data-icon="inline-end" aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+        </Reveal>
 
         <section aria-labelledby="arhiva">
           <div className="aurora-rule mb-4" aria-hidden="true" />
