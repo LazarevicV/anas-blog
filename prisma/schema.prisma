@@ -1,0 +1,247 @@
+// Prisma šema bloga. Zajednički fajl (Faza 1): podagenti ga NE menjaju.
+// Vremena se čuvaju u UTC; prikaz i unos idu kroz lib/time.ts (Europe/Belgrade).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+  // Prisma 7.10 i dalje zahteva ovaj preview feature za `extensions` (provereno: P1012 bez njega).
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [unaccent, pg_trgm]
+}
+
+enum Role {
+  ADMIN
+}
+
+enum Locale {
+  sr
+  en
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  SCHEDULED
+  ARCHIVED
+}
+
+enum CommentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SPAM
+}
+
+enum SubscriberStatus {
+  PENDING
+  ACTIVE
+  UNSUBSCRIBED
+}
+
+enum RevisionKind {
+  AUTOSAVE
+  MANUAL
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String?
+  passwordHash String?
+  role         Role         @default(ADMIN)
+  posts        Post[]
+  media        MediaAsset[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model Post {
+  id             String         @id @default(cuid())
+  locale         Locale         @default(sr)
+  /// Povezuje sr/en verzije istog teksta (kasnije).
+  translationKey String?
+  slug           String
+  title          String
+  excerpt        String         @default("")
+  /// Tiptap JSON (TiptapDoc) — izvor istine.
+  content        Json
+  /// Sanitizovan HTML generisan na serveru pri čuvanju (renderPostContent).
+  contentHtml    String         @default("")
+  /// Čist tekst za pretragu i RSS opis.
+  contentText    String         @default("")
+  /// TocItem[]
+  toc            Json           @default("[]")
+  wordCount      Int            @default(0)
+  readingTimeMin Int            @default(1)
+  status         PostStatus     @default(DRAFT)
+  featured       Boolean        @default(false)
+  /// Za SCHEDULED: budući trenutak objave (UTC).
+  publishedAt    DateTime?
+  viewCount      Int            @default(0)
+  seoTitle       String?
+  seoDescription String?
+  canonicalUrl   String?
+  noIndex        Boolean        @default(false)
+  coverImageId   String?
+  coverImage     MediaAsset?    @relation("PostCover", fields: [coverImageId], references: [id], onDelete: SetNull)
+  categoryId     String?
+  category       Category?      @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  authorId       String
+  author         User           @relation(fields: [authorId], references: [id])
+  tags           PostTag[]
+  comments       Comment[]
+  revisions      PostRevision[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@unique([locale, slug])
+  @@unique([locale, translationKey])
+  @@index([status, publishedAt])
+  @@index([categoryId])
+  @@index([featured])
+}
+
+/// Autosave za NACRT menja Post direktno; za OBJAVLJEN tekst ide ovde dok se ne klikne „Ažuriraj".
+model PostRevision {
+  id        String       @id @default(cuid())
+  postId    String
+  post      Post         @relation(fields: [postId], references: [id], onDelete: Cascade)
+  kind      RevisionKind
+  title     String
+  excerpt   String
+  content   Json
+  createdAt DateTime     @default(now())
+
+  @@index([postId, createdAt])
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  sortOrder   Int      @default(0)
+  posts       Post[]
+  createdAt   DateTime @default(now())
+}
+
+model Tag {
+  id    String    @id @default(cuid())
+  name  String
+  slug  String    @unique
+  posts PostTag[]
+}
+
+model PostTag {
+  postId String
+  tagId  String
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+  @@index([tagId])
+}
+
+model MediaAsset {
+  id           String   @id @default(cuid())
+  provider     String   @default("uploadthing")
+  /// UploadThing file key (za brisanje sa storage-a).
+  storageKey   String   @unique
+  url          String
+  width        Int
+  height       Int
+  format       String
+  bytes        Int
+  alt          String   @default("")
+  caption      String?
+  blurDataUrl  String?
+  uploadedById String?
+  uploadedBy   User?    @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  coverFor     Post[]   @relation("PostCover")
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model Comment {
+  id          String        @id @default(cuid())
+  postId      String
+  post        Post          @relation(fields: [postId], references: [id], onDelete: Cascade)
+  /// Jedan nivo: njeni odgovori na komentar.
+  parentId    String?
+  parent      Comment?      @relation("Replies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies     Comment[]     @relation("Replies")
+  authorName  String
+  /// Nikad se ne prikazuje javno.
+  authorEmail String
+  /// Čist tekst, bez HTML-a.
+  body        String
+  status      CommentStatus @default(PENDING)
+  isAuthor    Boolean       @default(false)
+  ipHash      String?
+  createdAt   DateTime      @default(now())
+  moderatedAt DateTime?
+
+  @@index([postId, status, createdAt])
+  @@index([status, createdAt])
+}
+
+model Subscriber {
+  id               String           @id @default(cuid())
+  email            String           @unique
+  status           SubscriberStatus @default(PENDING)
+  locale           Locale           @default(sr)
+  confirmToken     String?          @unique
+  unsubscribeToken String           @unique @default(cuid())
+  source           String?
+  createdAt        DateTime         @default(now())
+  confirmedAt      DateTime?
+  unsubscribedAt   DateTime?
+
+  @@index([status])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  ipHash    String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([isRead, createdAt])
+}
+
+model WordOfTheDay {
+  id            String    @id @default(cuid())
+  /// Norveška reč, npr. "koselig".
+  word          String
+  /// IPA ili fonetski zapis, npr. "[ˈkuːsəli]".
+  pronunciation String
+  partOfSpeech  String?
+  /// en / ei / et
+  gender        String?
+  translation   String
+  exampleNo     String
+  exampleSr     String
+  note          String?
+  audioUrl      String?
+  /// Zakazan dan (kalendarski datum u Europe/Belgrade); null = u rotaciji.
+  featuredOn    DateTime? @unique @db.Date
+  createdAt     DateTime  @default(now())
+}
+
+/// Jednostavan rate limit u bazi. Ključ: "<scope>:<ipHash>[:<extra>]".
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+
+  @@index([resetAt])
+}
