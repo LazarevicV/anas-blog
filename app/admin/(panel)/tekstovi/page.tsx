@@ -98,7 +98,7 @@ async function PostList({ searchParams }: { searchParams: PageProps<"/admin/teks
         </div>
       ) : (
         <div className="overflow-hidden rounded-xl border bg-card shadow-soft">
-          <div className="hidden grid-cols-[minmax(0,1fr)_11rem_9rem_5rem_3rem] gap-4 border-b px-5 py-3 text-xs font-medium tracking-wide text-muted-foreground uppercase md:grid">
+          <div className="hidden grid-cols-[minmax(0,1fr)_13rem_7rem_5rem_3rem] gap-4 border-b px-5 py-3 text-xs font-medium tracking-wide text-muted-foreground uppercase md:grid">
             <span>Naslov</span>
             <span>Status</span>
             <span>Izmenjeno</span>
@@ -109,7 +109,7 @@ async function PostList({ searchParams }: { searchParams: PageProps<"/admin/teks
             {data.items.map((p) => (
               <li
                 key={p.id}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-3 md:grid-cols-[minmax(0,1fr)_11rem_9rem_5rem_3rem] md:px-5"
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-3 md:grid-cols-[minmax(0,1fr)_13rem_7rem_5rem_3rem] md:px-5"
               >
                 <div className="min-w-0">
                   <Link
@@ -127,7 +127,7 @@ async function PostList({ searchParams }: { searchParams: PageProps<"/admin/teks
                   </p>
                 </div>
                 <div className="col-start-1 row-start-2 md:col-start-auto md:row-start-auto">
-                  <PostStatusBadge status={p.status} publishedAt={p.publishedAt} now={now} />
+                  <PostStatusBadge status={p.status} publishedAt={p.publishedAt} now={now} compact />
                 </div>
                 <p className="hidden text-sm text-muted-foreground md:block">
                   <time dateTime={p.updatedAt.toISOString()}>{formatDate(p.updatedAt, "short")}</time>
