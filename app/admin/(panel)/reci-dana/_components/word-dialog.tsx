@@ -92,7 +92,14 @@ export function WordDialog({ initial, today }: { initial?: WordOfTheDayItem; tod
   const text = (
     key: keyof Values,
     label: string,
-    opts: { required?: boolean; max?: number; nb?: boolean; hint?: string; placeholder?: string; multiline?: boolean } = {},
+    opts: {
+      required?: boolean;
+      max?: number;
+      nb?: boolean;
+      hint?: string;
+      placeholder?: string;
+      multiline?: boolean;
+    } = {},
   ) => (
     <FormField id={fid(key)} label={label} hint={opts.hint} error={firstError(errors, key)}>
       {(describedBy, invalid) =>
@@ -137,7 +144,13 @@ export function WordDialog({ initial, today }: { initial?: WordOfTheDayItem; tod
     >
       <DialogTrigger asChild>
         {isEdit ? (
-          <Button type="button" variant="ghost" size="icon" className="size-10" aria-label={`Izmeni reč „${initial?.word}“`}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="size-10"
+            aria-label={`Izmeni reč „${initial?.word}“`}
+          >
             <Pencil />
           </Button>
         ) : (
@@ -146,14 +159,15 @@ export function WordDialog({ initial, today }: { initial?: WordOfTheDayItem; tod
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="flex max-h-[92dvh] flex-col gap-0 p-0 sm:max-w-2xl">
+      <DialogContent className="flex max-h-[92dvh] flex-col gap-0 p-0 sm:max-w-[min(72rem,calc(100%-4rem))]">
         <form onSubmit={submit} noValidate className="flex min-h-0 flex-1 flex-col">
           <DialogHeader className="border-b px-6 pt-6 pb-4">
             <DialogTitle className="font-heading text-xl">{isEdit ? "Izmeni reč dana" : "Nova reč dana"}</DialogTitle>
             <DialogDescription>Norveška reč sa izgovorom, prevodom i primerom upotrebe.</DialogDescription>
           </DialogHeader>
 
-          <div className="grid min-h-0 flex-1 gap-4 overflow-y-auto px-6 py-5 sm:grid-cols-2">
+          {/* Desktop: 4 kolone bez skrola; manji ekrani: 2 kolone / jedna, sa skrolom ako zatreba. */}
+          <div className="grid min-h-0 flex-1 gap-x-5 gap-y-4 overflow-y-auto px-6 py-5 sm:grid-cols-2 lg:grid-cols-4">
             {text("word", "Reč", { required: true, max: 80, nb: true, placeholder: "koselig" })}
             {text("pronunciation", "Izgovor", { required: true, max: 120, placeholder: "[ˈkuːsəli]" })}
             {text("partOfSpeech", "Vrsta reči (opciono)", { max: 40, placeholder: "pridev" })}
@@ -175,14 +189,8 @@ export function WordDialog({ initial, today }: { initial?: WordOfTheDayItem; tod
                 </select>
               )}
             </FormField>
+
             <div className="sm:col-span-2">{text("translation", "Prevod", { required: true, max: 200 })}</div>
-            <div className="sm:col-span-2">
-              {text("exampleNo", "Primer na norveškom", { required: true, max: 500, nb: true, multiline: true })}
-            </div>
-            <div className="sm:col-span-2">
-              {text("exampleSr", "Prevod primera", { required: true, max: 500, multiline: true })}
-            </div>
-            <div className="sm:col-span-2">{text("note", "Napomena (opciono)", { max: 1000, multiline: true })}</div>
             {text("audioUrl", "Audio URL (opciono)", { max: 2000, placeholder: "https://…" })}
             <FormField
               id={fid("featuredOn")}
@@ -220,6 +228,16 @@ export function WordDialog({ initial, today }: { initial?: WordOfTheDayItem; tod
                 </div>
               )}
             </FormField>
+
+            <div className="sm:col-span-1 lg:col-span-2">
+              {text("exampleNo", "Primer na norveškom", { required: true, max: 500, nb: true, multiline: true })}
+            </div>
+            <div className="sm:col-span-1 lg:col-span-2">
+              {text("exampleSr", "Prevod primera", { required: true, max: 500, multiline: true })}
+            </div>
+            <div className="sm:col-span-2 lg:col-span-4">
+              {text("note", "Napomena (opciono)", { max: 1000, multiline: true })}
+            </div>
           </div>
 
           <DialogFooter className="gap-2 border-t px-6 py-4">
