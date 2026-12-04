@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useRef, useState } from "react";
 import { EditorSkeleton } from "@/components/editor/editor-skeleton";
 import { PostContent } from "@/components/editor/post-content";
-import { ThemeToggle } from "@/components/layout";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
