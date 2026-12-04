@@ -8,7 +8,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../lib/generated/prisma/client";
 import { renderPostContent } from "../lib/editor/serialize";
 import { belgradeDateKey, dateKeyToDbDate } from "../lib/time";
-import { categories, posts, tags, words } from "./seed-content";
+import { categories, ordlePuzzles, posts, tags, words } from "./seed-content";
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
 const DAY = 86_400_000;
@@ -66,10 +66,30 @@ async function main() {
 
   // Reči dana: prvih 5 zakazano za dane oko današnjeg (Europe/Belgrade), ostale u rotaciji.
   for (const [idx, w] of words.entries()) {
-    const featuredOn = idx < 5 ? dateKeyToDbDate(belgradeDateKey(new Date(now + (idx - 3) * DAY))) : null;
+    const desiredDate = idx < 5 ? dateKeyToDbDate(belgradeDateKey(new Date(now + (idx - 3) * DAY))) : null;
     const existing = await db.wordOfTheDay.findFirst({ where: { word: w.word } });
-    if (existing) await db.wordOfTheDay.update({ where: { id: existing.id }, data: { ...w, featuredOn } });
-    else await db.wordOfTheDay.create({ data: { ...w, featuredOn } });
+    if (existing) {
+      await db.wordOfTheDay.update({ where: { id: existing.id }, data: w });
+    } else {
+      const dateTaken = desiredDate
+        ? await db.wordOfTheDay.findUnique({ where: { featuredOn: desiredDate }, select: { id: true } })
+        : null;
+      await db.wordOfTheDay.create({ data: { ...w, featuredOn: dateTaken ? null : desiredDate } });
+    }
+  }
+
+  // Ordle zagonetke: prvih 4 zakazano oko današnjeg dana (indeks 0 = danas), ostale u rotaciji.
+  for (const [idx, p] of ordlePuzzles.entries()) {
+    const desiredDate = idx < 4 ? dateKeyToDbDate(belgradeDateKey(new Date(now + idx * DAY))) : null;
+    const existing = await db.ordlePuzzle.findFirst({ where: { word: p.word } });
+    if (existing) {
+      await db.ordlePuzzle.update({ where: { id: existing.id }, data: p });
+    } else {
+      const dateTaken = desiredDate
+        ? await db.ordlePuzzle.findUnique({ where: { featuredOn: desiredDate }, select: { id: true } })
+        : null;
+      await db.ordlePuzzle.create({ data: { ...p, featuredOn: dateTaken ? null : desiredDate } });
+    }
   }
 
   // Demo komentari (izmišljeni posetioci, jasno označeni) na tekstu o koselig.
@@ -131,7 +151,7 @@ async function main() {
   }
 
   console.log(
-    `Seed gotov: ${posts.length} tekstova, ${categories.length} kategorija, ${tags.length} tagova, ${words.length} reči.`,
+    `Seed gotov: ${posts.length} tekstova, ${categories.length} kategorija, ${tags.length} tagova, ${words.length} reči, ${ordlePuzzles.length} Ordle zagonetki.`,
   );
 }
 
