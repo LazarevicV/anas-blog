@@ -11,6 +11,7 @@ export const adminText = {
     tags: "Tagovi",
     words: "Reči dana",
     ordle: "Ordle",
+    newsletter: "Newsletter",
     subscribers: "Pretplatnici",
     messages: "Poruke",
     viewSite: "Pogledaj sajt",

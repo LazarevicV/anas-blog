@@ -105,7 +105,10 @@ export const autosavePostSchema = z.object({
 export type AutosavePostInput = z.input<typeof autosavePostSchema>;
 
 export const postListQuerySchema = z.object({
-  status: z.union([postStatusSchema, z.literal("ALL")]).catch("ALL").default("ALL"),
+  status: z
+    .union([postStatusSchema, z.literal("ALL")])
+    .catch("ALL")
+    .default("ALL"),
   q: z.string().trim().max(100).catch("").default(""),
   page: z.coerce.number().int().min(1).max(10_000).catch(1).default(1),
 });
@@ -202,3 +205,20 @@ export const mediaListQuerySchema = z.object({
   page: z.coerce.number().int().min(1).max(10_000).catch(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(60).catch(24).default(24),
 });
+
+export const newsletterSchema = z
+  .object({
+    subject: z.string().trim().min(3, "Naslov pisma je obavezan.").max(150, "Naslov može imati najviše 150 karaktera."),
+    intro: optionalText(3000, "Uvod može imati najviše 3000 karaktera."),
+    postId: z
+      .union([idSchema, z.literal("")])
+      .nullable()
+      .optional()
+      .transform((v) => (v ? v : null)),
+    includeWords: z.boolean(),
+  })
+  .refine((v) => v.postId || v.includeWords || v.intro, {
+    message: "Pismo je prazno: izaberite tekst, uključite Reči nedelje ili napišite uvod.",
+    path: ["postId"],
+  });
+export type NewsletterInput = z.infer<typeof newsletterSchema>;

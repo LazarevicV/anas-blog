@@ -2,8 +2,8 @@
 // Vremena se čuvaju u UTC; prikaz i unos idu kroz lib/time.ts (Europe/Belgrade).
 
 generator client {
-  provider = "prisma-client"
-  output   = "../lib/generated/prisma"
+  provider        = "prisma-client"
+  output          = "../lib/generated/prisma"
   // Prisma 7.10 i dalje zahteva ovaj preview feature za `extensions` (provereno: P1012 bez njega).
   previewFeatures = ["postgresqlExtensions"]
 }
@@ -60,43 +60,44 @@ model User {
 }
 
 model Post {
-  id             String         @id @default(cuid())
-  locale         Locale         @default(sr)
+  id               String            @id @default(cuid())
+  locale           Locale            @default(sr)
   /// Povezuje sr/en verzije istog teksta (kasnije).
-  translationKey String?
-  slug           String
-  title          String
-  excerpt        String         @default("")
+  translationKey   String?
+  slug             String
+  title            String
+  excerpt          String            @default("")
   /// Tiptap JSON (TiptapDoc) — izvor istine.
-  content        Json
+  content          Json
   /// Sanitizovan HTML generisan na serveru pri čuvanju (renderPostContent).
-  contentHtml    String         @default("")
+  contentHtml      String            @default("")
   /// Čist tekst za pretragu i RSS opis.
-  contentText    String         @default("")
+  contentText      String            @default("")
   /// TocItem[]
-  toc            Json           @default("[]")
-  wordCount      Int            @default(0)
-  readingTimeMin Int            @default(1)
-  status         PostStatus     @default(DRAFT)
-  featured       Boolean        @default(false)
+  toc              Json              @default("[]")
+  wordCount        Int               @default(0)
+  readingTimeMin   Int               @default(1)
+  status           PostStatus        @default(DRAFT)
+  featured         Boolean           @default(false)
   /// Za SCHEDULED: budući trenutak objave (UTC).
-  publishedAt    DateTime?
-  viewCount      Int            @default(0)
-  seoTitle       String?
-  seoDescription String?
-  canonicalUrl   String?
-  noIndex        Boolean        @default(false)
-  coverImageId   String?
-  coverImage     MediaAsset?    @relation("PostCover", fields: [coverImageId], references: [id], onDelete: SetNull)
-  categoryId     String?
-  category       Category?      @relation(fields: [categoryId], references: [id], onDelete: SetNull)
-  authorId       String
-  author         User           @relation(fields: [authorId], references: [id])
-  tags           PostTag[]
-  comments       Comment[]
-  revisions      PostRevision[]
-  createdAt      DateTime       @default(now())
-  updatedAt      DateTime       @updatedAt
+  publishedAt      DateTime?
+  viewCount        Int               @default(0)
+  seoTitle         String?
+  seoDescription   String?
+  canonicalUrl     String?
+  noIndex          Boolean           @default(false)
+  coverImageId     String?
+  coverImage       MediaAsset?       @relation("PostCover", fields: [coverImageId], references: [id], onDelete: SetNull)
+  categoryId       String?
+  category         Category?         @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  authorId         String
+  author           User              @relation(fields: [authorId], references: [id])
+  tags             PostTag[]
+  comments         Comment[]
+  revisions        PostRevision[]
+  newsletterIssues NewsletterIssue[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
 
   @@unique([locale, slug])
   @@unique([locale, translationKey])
@@ -203,6 +204,22 @@ model Subscriber {
   unsubscribedAt   DateTime?
 
   @@index([status])
+}
+
+/// Jedno poslato izdanje newslettera (istorija slanja iz admina).
+model NewsletterIssue {
+  id             String   @id @default(cuid())
+  subject        String
+  intro          String?
+  postId         String?
+  post           Post?    @relation(fields: [postId], references: [id], onDelete: SetNull)
+  /// Broj reči iz „Reči nedelje" u izdanju.
+  wordCount      Int      @default(0)
+  recipientCount Int
+  failedCount    Int      @default(0)
+  sentAt         DateTime @default(now())
+
+  @@index([sentAt])
 }
 
 model ContactMessage {
