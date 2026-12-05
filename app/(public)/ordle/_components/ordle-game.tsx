@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, CornerDownLeft, Delete, HelpCircle, Lightbulb, Loader2 } from "lucide-react";
+import { BarChart3, CornerDownLeft, Delete, HelpCircle, Keyboard, Lightbulb, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -82,9 +82,24 @@ export function OrdleGame({
   const [helpOpen, setHelpOpen] = useState(false);
   const [statsOpen, setStatsOpen] = useState(false);
   const [countdown, setCountdown] = useState<string | null>(null);
+  const [inputFocused, setInputFocused] = useState(false);
 
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const shakeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const focusInput = useCallback(() => {
+    if (status !== "playing") return;
+    const el = inputRef.current;
+    if (!el) return;
+    el.focus();
+    const len = el.value.length;
+    try {
+      el.setSelectionRange(len, len);
+    } catch {
+      // Neki mobilni browseri ne podržavaju setSelectionRange u svim stanjima.
+    }
+  }, [status]);
 
   const showNotice = useCallback((msg: string) => {
     setNotice(msg);
@@ -163,6 +178,7 @@ export function OrdleGame({
       });
 
       if (finished) {
+        inputRef.current?.blur();
         const updated = updateOrdleStats(stats, {
           dateKey: puzzle.dateKey,
           won: res.data.solved,
@@ -213,6 +229,27 @@ export function OrdleGame({
       });
     },
     [handleSubmit, puzzle.wordLength, status, submitting],
+  );
+
+  const handleNativeInputChange = useCallback(
+    (rawValue: string) => {
+      if (status !== "playing" || submitting) return;
+      const normalized = normalizeNorwegianWord(rawValue);
+      const validChars: string[] = [];
+      let hadInvalid = false;
+
+      for (const ch of normalized) {
+        if (isNorwegianLetter(ch)) {
+          if (validChars.length < puzzle.wordLength) validChars.push(ch);
+        } else if (ch.trim() !== "") {
+          hadInvalid = true;
+        }
+      }
+
+      if (hadInvalid) showNotice(t.invalidChars);
+      setCurrentInput(validChars.join(""));
+    },
+    [puzzle.wordLength, showNotice, status, submitting],
   );
 
   // Podrška za fizičku tastaturu.
@@ -369,8 +406,47 @@ export function OrdleGame({
         ) : null}
       </div>
 
-      {/* Tabla */}
-      <div role="group" aria-label={t.boardLabel} className={cn("grid w-full gap-2", boardMaxWidth)}>
+      {/* Tabla (dodir otvara nativnu tastaturu na telefonu; nevidljivi input prati aktivan red) */}
+      <div
+        role="group"
+        aria-label={t.boardLabel}
+        onClick={status === "playing" ? focusInput : undefined}
+        className={cn("relative grid w-full gap-2", boardMaxWidth, status === "playing" && "cursor-text")}
+      >
+        {status === "playing" ? (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void handleSubmit();
+            }}
+            style={{
+              top: `${(guesses.length / puzzle.maxAttempts) * 100}%`,
+              height: `${100 / puzzle.maxAttempts}%`,
+            }}
+            className="absolute inset-x-0 z-10"
+          >
+            <input
+              ref={inputRef}
+              type="text"
+              name="ordle-guess"
+              value={currentInput}
+              readOnly={submitting}
+              lang="nb"
+              inputMode="text"
+              enterKeyHint="send"
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              aria-label={t.inputLabel}
+              onFocus={() => setInputFocused(true)}
+              onBlur={() => setInputFocused(false)}
+              onChange={(e) => handleNativeInputChange(e.target.value)}
+              className="h-full w-full cursor-text bg-transparent text-base text-transparent caret-transparent opacity-0 outline-none"
+            />
+          </form>
+        ) : null}
+
         {Array.from({ length: puzzle.maxAttempts }, (_, rowIdx) => {
           const evaluated = guesses[rowIdx];
           const isCurrent = rowIdx === guesses.length && status === "playing";
@@ -414,7 +490,10 @@ export function OrdleGame({
                         : letter
                           ? "animate-ordle-pop border-fjord/55 bg-card text-fjord shadow-xs"
                           : isActiveCell
-                            ? "border-aurora-teal/70 bg-card/90 text-foreground"
+                            ? cn(
+                                "border-aurora-teal/70 bg-card/90 text-foreground",
+                                inputFocused && "border-aurora-teal ring-2 ring-aurora-teal/30",
+                              )
                             : "border-border bg-card/45 text-foreground",
                       isWinningRow && "animate-ordle-win",
                     )}
@@ -427,6 +506,18 @@ export function OrdleGame({
           );
         })}
       </div>
+
+      {/* Mobilni podsetnik za otvaranje tastature telefona */}
+      {status === "playing" && !inputFocused ? (
+        <button
+          type="button"
+          onClick={focusInput}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-card/80 px-3.5 text-xs font-medium text-muted-foreground shadow-xs transition-colors hover:text-foreground sm:hidden"
+        >
+          <Keyboard className="size-3.5 text-aurora-teal" aria-hidden="true" />
+          {t.tapToType}
+        </button>
+      ) : null}
 
       {/* Edukativna pomoć (samo tokom igre) */}
       {status === "playing" ? (
@@ -523,6 +614,7 @@ export function OrdleGame({
                     key={key}
                     type="button"
                     disabled={submitting}
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={() => handleKey(key)}
                     aria-label={isEnter ? t.enter : isBackspace ? t.backspace : key.toUpperCase()}
                     className={cn(

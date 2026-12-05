@@ -135,6 +135,8 @@ export const publicText = {
     backspace: "Obriši slovo",
     keyboardLabel: "Norveška tastatura",
     boardLabel: "Tabla za pogađanje reči",
+    inputLabel: "Unesite norvešku reč",
+    tapToType: "Dodirni tablu za kucanje",
     tooShort: (n: number) => `Unesite svih ${n} slova.`,
     invalidChars: "Dozvoljena su samo norveška slova (a–z, æ, ø, å).",
     rateLimited: "Previše pokušaja u kratkom roku. Sačekajte malo pa pokušajte ponovo.",
@@ -164,7 +166,7 @@ export const publicText = {
       description: "Svakog dana (po beogradskom vremenu) čeka vas jedna nova norveška reč.",
       rules: [
         "Imate 6 pokušaja da pogodite tajnu norvešku reč (4–8 slova).",
-        "Možete kucati na fizičkoj tastaturi ili koristiti tastaturu na ekranu sa slovima Æ, Ø i Å.",
+        "Na telefonu dodirnite tablu da kucate svojom tastaturom, a ispod pratite iskorišćena slova i po potrebi ubacite Æ, Ø ili Å.",
         "Posle 2. pokušaja otključava se dugme „Pomoć“ sa nagoveštajem ili prevodom na srpski.",
       ],
       legendTitle: "Značenje boja",
