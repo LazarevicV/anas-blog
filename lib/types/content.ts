@@ -84,3 +84,29 @@ export interface DashboardStats {
   totalViews: number;
   topPosts: { id: string; title: string; slug: string; viewCount: number }[];
 }
+
+/** Rezultat brze pretrage (Cmd+K): tekst. */
+export interface SearchPostHit {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string | null;
+  /** ISO datum objave. */
+  publishedAt: string;
+}
+
+/** Rezultat brze pretrage (Cmd+K): reč iz Reči dana (samo današnja i ranije prikazane). */
+export interface SearchWordHit {
+  id: string;
+  word: string;
+  translation: string;
+  pronunciation: string | null;
+  partOfSpeech: string | null;
+  gender: string | null;
+  isToday: boolean;
+}
+
+export interface SiteSearchResults {
+  posts: SearchPostHit[];
+  words: SearchWordHit[];
+}

@@ -1,12 +1,10 @@
-import { Search } from "lucide-react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { t } from "@/lib/i18n";
 import { AdminShortcut } from "./admin-shortcut";
 import { Container } from "./container";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
 import { NavLinks } from "./nav-links";
+import { SearchPalette } from "./search-palette";
 import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
@@ -19,11 +17,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-1">
           <AdminShortcut />
-          <Button asChild variant="ghost" size="icon" aria-label={t.common.nav.search}>
-            <Link href="/blog#pretraga">
-              <Search className="size-5" />
-            </Link>
-          </Button>
+          <SearchPalette />
           <ThemeToggle />
           <MobileNav />
         </div>

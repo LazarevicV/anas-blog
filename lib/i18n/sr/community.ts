@@ -86,6 +86,15 @@ export const communityText = {
     from: "Od",
     subject: "Tema",
     message: "Poruka",
+    newsletterDefaultSubject: (title: string) => `Pismo sa fjorda: ${title}`,
+    newsletterWeeklySubject: "Pismo sa fjorda: Reči nedelje",
+    newsletterPostHeading: "Novi tekst",
+    newsletterReadPost: "Pročitaj tekst",
+    newsletterWordsHeading: "Reči nedelje",
+    newsletterWordsAll: "Sve reči dana",
+    newsletterFooter: (siteName: string) => `Ovo pismo dobijate jer ste se prijavili na newsletter bloga ${siteName}.`,
+    newsletterUnsubscribe: "Odjavite se",
+    newsletterUnsubscribeText: "Odjava sa newslettera:",
   },
 
   admin: {

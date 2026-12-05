@@ -5,5 +5,6 @@ export * from "./posts";
 export * from "./taxonomy";
 export * from "./words";
 export * from "./ordle";
+export * from "./search";
 export * from "./comments";
 export * from "./stats";

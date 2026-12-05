@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   type LucideIcon,
   Mail,
+  Newspaper,
   MessageSquare,
   Tags,
   Languages,
@@ -28,6 +29,7 @@ const items: { href: string; label: string; icon: LucideIcon; exact?: boolean }[
   { href: "/admin/tagovi", label: adminText.nav.tags, icon: Tags },
   { href: "/admin/reci-dana", label: adminText.nav.words, icon: Languages },
   { href: "/admin/ordle", label: adminText.nav.ordle, icon: Grid3X3 },
+  { href: "/admin/newsletter", label: adminText.nav.newsletter, icon: Newspaper },
   { href: "/admin/pretplatnici", label: adminText.nav.subscribers, icon: Mail },
   { href: "/admin/poruke", label: adminText.nav.messages, icon: Inbox },
 ];

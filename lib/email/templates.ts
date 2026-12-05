@@ -2,14 +2,14 @@ import { communityText as c } from "@/lib/i18n/sr/community";
 import { siteConfig } from "@/lib/site-config";
 import { escapeHtml, singleLine } from "./escape";
 
-interface Rendered {
+export interface Rendered {
   subject: string;
   text: string;
   html: string;
 }
 
 /** Jednostavan HTML omotač (inline stilovi; email klijenti ne podržavaju CSS promenljive). */
-function layout(title: string, bodyHtml: string): string {
+export function layout(title: string, bodyHtml: string): string {
   return `<!doctype html>
 <html lang="sr-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title></head>
 <body style="margin:0;padding:24px;background:#faf8f4;color:#172636;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6">
